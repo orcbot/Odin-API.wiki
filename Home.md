@@ -73,37 +73,4 @@ docker run \
 
 ## Docker Swarm
 
-**Environment: `dev`**
-
-Create volume
-
-```shell
-docker volume create --name odin-db-volume-dev
-```
-
-Run database
-
-```shell
-docker service create \
-  --name odin-db-dev \
-  -p 27017 \
-  --network odinnet-private \
-  --constraint 'node.hostname == odinnet-storage-01' \
-  --mount "type=volume,source=odin-db-dev-volume,target=/data/db" \
-  --with-registry-auth \
-  library/mongo:3.0.14
-```
-
-Run API
-
-```shell
-docker service create \
-  --name odin-api-dev \
-  -e "NODE_ENV=development" \
-  -e "DEBUG=odin-api*" \
-  -p 3000 \
-  --network odinnet-private \
-  --constraint 'node.labels.odinnet-node == true' \
-  --with-registry-auth \
-  compiax/odin-api:dev-latest
-```
+`@todo`
