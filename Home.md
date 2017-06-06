@@ -8,7 +8,7 @@ Welcome to the Odin-API wiki!
 Build
 
 ```shell
-docker build -t compiax/odin-api:source-latest .
+docker build -t compiax/platypus-api:source-latest .
 ```
 
 Run database
@@ -16,7 +16,7 @@ Run database
 ```shell
 docker run \
   -itd \
-  --name odin-db-source \
+  --name platypus-db-source \
   -p 27017 \
   library/mongo:3.0.14
 ```
@@ -28,13 +28,29 @@ docker run \
   -it \
   --rm \
   -e "NODE_ENV=source" \
-  -e "DEBUG=odin-api*" \
-  --name odin-api-source \
-  --link odin-db-source \
-  -v /home/node/odin-api/node_modules \
-  -v $(pwd):/home/node/odin-api \
+  -e "DEBUG=platypus-api*" \
+  --name platypus-api-source \
+  --link platypus-db-source \
+  -v /home/node/platypus-api/node_modules \
+  -v $(pwd):/home/node/platypus-api \
   -p 3000:3000 \
-  compiax/odin-api:source-latest
+  compiax/platypus-api:source-latest
+```
+
+Run tests
+
+```shell
+docker run \
+  -it \
+  --rm \
+  -e "NODE_ENV=source" \
+  -e "DEBUG=platypus-api*" \
+  --name platypus-api-source \
+  --link platypus-db-source \
+  -v /home/node/platypus-api/node_modules \
+  -v $(pwd):/home/node/platypus-api \
+  -p 3000:3000 \
+  compiax/platypus-api:source-latest npm test
 ```
 
 **Environment: `dev`**
@@ -42,7 +58,7 @@ docker run \
 Build
 
 ```shell
-docker build -t compiax/odin-api:dev-latest .
+docker build -t compiax/platypus-api:dev-latest .
 ```
 
 Run database
@@ -50,7 +66,7 @@ Run database
 ```shell
 docker run \
   -itd \
-  --name odin-db-dev \
+  --name platypus-db-dev \
   -p 27017 \
   library/mongo:3.0.14
 ```
@@ -62,13 +78,29 @@ docker run \
   -it \
   --rm \
   -e "NODE_ENV=development" \
-  -e "DEBUG=odin-api*" \
-  --name odin-api-dev \
-  --link odin-db-dev \
-  -v /home/node/odin-api/node_modules \
-  -v $(pwd):/home/node/odin-api \
+  -e "DEBUG=platypus-api*" \
+  --name platypus-api-dev \
+  --link platypus-db-dev \
+  -v /home/node/platypus-api/node_modules \
+  -v $(pwd):/home/node/platypus-api \
   -p 3000:3000 \
-  compiax/odin-api:dev-latest
+  compiax/platypus-api:dev-latest
+```
+
+Run tests
+
+```shell
+docker run \
+  -it \
+  --rm \
+  -e "NODE_ENV=development" \
+  -e "DEBUG=platypus-api*" \
+  --name platypus-api-dev \
+  --link platypus-db-dev \
+  -v /home/node/platypus-api/node_modules \
+  -v $(pwd):/home/node/platypus-api \
+  -p 3000:3000 \
+  compiax/platypus-api:dev-latest npm test
 ```
 
 ## Docker Swarm
