@@ -38,7 +38,7 @@ docker run \
   --name "odin-api-source" \
   --link odin-db-source \
   -v /home/node/odin-api/node_modules \
-  -v $(pwd):/home/node/odin-api \
+  -v "$(pwd)":/home/node/odin-api \
   -p 3000:3000 \
   compiax/odin-api:source-latest
 ```
@@ -54,7 +54,7 @@ docker run \
   --name "odin-api-source" \
   --link odin-db-source \
   -v /home/node/odin-api/node_modules \
-  -v $(pwd):/home/node/odin-api \
+  -v "$(pwd)":/home/node/odin-api \
   -p 3000:3000 \
   compiax/odin-api:source-latest npm test
 ```
@@ -94,7 +94,7 @@ docker run \
   --name "odin-api-dev" \
   --link odin-db-dev \
   -v /home/node/odin-api/node_modules \
-  -v $(pwd):/home/node/odin-api \
+  -v "$(pwd)":/home/node/odin-api \
   -p 3000:3000 \
   compiax/odin-api:dev-latest
 ```
@@ -110,7 +110,7 @@ docker run \
   --name "odin-api-dev" \
   --link odin-db-dev \
   -v /home/node/odin-api/node_modules \
-  -v $(pwd):/home/node/odin-api \
+  -v "$(pwd)":/home/node/odin-api \
   -p 3000:3000 \
   compiax/odin-api:dev-latest npm test
 ```
