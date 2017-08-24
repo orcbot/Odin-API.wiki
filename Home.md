@@ -35,7 +35,7 @@ docker run \
   --rm \
   -e "NODE_ENV=source" \
   -e "DEBUG=odin-api*" \
-  --name odin-api-source \
+  --name "odin-api-source" \
   --link odin-db-source \
   -v /home/node/odin-api/node_modules \
   -v $(pwd):/home/node/odin-api \
@@ -51,7 +51,7 @@ docker run \
   --rm \
   -e "NODE_ENV=source" \
   -e "DEBUG=odin-api*" \
-  --name odin-api-source \
+  --name "odin-api-source" \
   --link odin-db-source \
   -v /home/node/odin-api/node_modules \
   -v $(pwd):/home/node/odin-api \
@@ -91,7 +91,7 @@ docker run \
   --rm \
   -e "NODE_ENV=development" \
   -e "DEBUG=odin-api*" \
-  --name odin-api-dev \
+  --name "odin-api-dev" \
   --link odin-db-dev \
   -v /home/node/odin-api/node_modules \
   -v $(pwd):/home/node/odin-api \
@@ -107,7 +107,7 @@ docker run \
   --rm \
   -e "NODE_ENV=development" \
   -e "DEBUG=odin-api*" \
-  --name odin-api-dev \
+  --name "odin-api-dev" \
   --link odin-db-dev \
   -v /home/node/odin-api/node_modules \
   -v $(pwd):/home/node/odin-api \
@@ -147,7 +147,7 @@ docker run \
   --rm \
   -e "NODE_ENV=production" \
   -e "DEBUG=odin-api*" \
-  --name odin-api \
+  --name "odin-api" \
   --link odin-db \
   -p 3000:3000 \
   compiax/odin-api:latest
@@ -161,7 +161,7 @@ docker run \
   --rm \
   -e "NODE_ENV=prodelopment" \
   -e "DEBUG=odin-api*" \
-  --name odin-api \
+  --name "odin-api" \
   --link odin-db \
   -p 3000:3000 \
   compiax/odin-api:latest npm test
