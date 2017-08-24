@@ -11,6 +11,12 @@ Build
 docker build -t compiax/odin-api:source-latest .
 ```
 
+Create volume for database
+
+```shell
+docker volume create --name odin-db-volume-source
+```
+
 Run database
 
 ```shell
@@ -59,6 +65,12 @@ Build
 
 ```shell
 docker build -t compiax/odin-api:dev-latest .
+```
+
+Create volume for database
+
+```shell
+docker volume create --name odin-db-volume-dev
 ```
 
 Run database
@@ -111,6 +123,12 @@ Build
 docker build -t compiax/odin-api:latest .
 ```
 
+Create volume for database
+
+```shell
+docker volume create --name odin-db-volume
+```
+
 Run database
 
 ```shell
@@ -151,14 +169,4 @@ docker run \
 
 ## Docker Swarm
 
-The following command will be used to deploy the production version of the API
-to Docker Swarm:
-
-```shell
-docker service create \
-  -e "NODE_ENV=production" \
-  --name odin-api \
-  ---network odin-private
-  -p 3000:3000 \
-  compiax/odin-api:latest
-```
+@todo
